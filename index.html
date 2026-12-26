@@ -38,11 +38,11 @@
     /* Header */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(6, 27, 69, 0.92);
+      background: rgba(6, 27, 69, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255,255,255,0.12);
     }
-    body.light header { background: rgba(255, 255, 255, 0.92); border-bottom: 1px solid var(--border); }
+    body.light header { background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid var(--border); }
     .nav-wrap {
       max-width: 1200px; margin: 0 auto; padding: 12px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -65,12 +65,12 @@
     nav a, .nav-btn {
       color: inherit; text-decoration: none; font-size: 13.5px; font-weight: 600;
       padding: 7px 11px; border-radius: 8px; background: transparent; border: none; cursor: pointer;
-      transition: 0.2s; opacity: 0.88;
+      transition: 0.2s; opacity: 0.9;
     }
-    nav a:hover, .nav-btn:hover { background: rgba(0,102,255,0.18); opacity: 1; }
+    nav a:hover, .nav-btn:hover { background: rgba(0,102,255,0.22); opacity: 1; }
     .btn-admin-open {
-      background: rgba(255,204,22,0.16) !important; color: var(--gold) !important;
-      border: 1px solid rgba(255,204,22,0.45) !important; opacity: 1 !important;
+      background: rgba(255,204,22,0.18) !important; color: var(--gold) !important;
+      border: 1px solid rgba(255,204,22,0.5) !important; opacity: 1 !important;
     }
     body.light .btn-admin-open { color: #92400e !important; border-color: #d97706 !important; background: #fef3c7 !important; }
 
@@ -229,8 +229,8 @@
         <a href="#services">Services</a>
         <a href="#about">About Me</a>
         <a href="#contact">Contact</a>
-        <button class="nav-btn" onclick="toggleTheme()" title="Dark / Light Mode">🌓</button>
-        <button class="nav-btn btn-admin-open" onclick="openAdmin()">⚙️ Admin Panel</button>
+        <button class="nav-btn" type="button" onclick="toggleTheme()" title="Dark / Light Mode">🌓</button>
+        <button class="nav-btn btn-admin-open" type="button" onclick="openAdmin()">⚙️ Admin Panel</button>
       </nav>
     </div>
   </header>
@@ -257,14 +257,14 @@
 
     <!-- Category Filters -->
     <div class="filters" id="filterBar">
-      <button class="filter-btn active" onclick="setCat('All', this)">All</button>
-      <button class="filter-btn" onclick="setCat('Education', this)">Education</button>
-      <button class="filter-btn" onclick="setCat('Finance', this)">Finance</button>
-      <button class="filter-btn" onclick="setCat('Utilities', this)">Utilities</button>
-      <button class="filter-btn" onclick="setCat('Services', this)">Services</button>
-      <button class="filter-btn" onclick="setCat('Research', this)">Research</button>
-      <button class="filter-btn" onclick="setCat('Data & Analytics', this)">Data & Analytics</button>
-      <button class="filter-btn" onclick="setCat('Documentation', this)">Documentation</button>
+      <button type="button" class="filter-btn active" onclick="setCat('All', this)">All</button>
+      <button type="button" class="filter-btn" onclick="setCat('Education', this)">Education</button>
+      <button type="button" class="filter-btn" onclick="setCat('Finance', this)">Finance</button>
+      <button type="button" class="filter-btn" onclick="setCat('Utilities', this)">Utilities</button>
+      <button type="button" class="filter-btn" onclick="setCat('Services', this)">Services</button>
+      <button type="button" class="filter-btn" onclick="setCat('Research', this)">Research</button>
+      <button type="button" class="filter-btn" onclick="setCat('Data & Analytics', this)">Data & Analytics</button>
+      <button type="button" class="filter-btn" onclick="setCat('Documentation', this)">Documentation</button>
     </div>
 
     <!-- Applications -->
@@ -333,7 +333,7 @@
     <div class="modal">
       <div class="modal-head">
         <h3>⚙️ SBM Digital Hub — Admin Panel</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeAdmin()">Close ✕</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdmin()">Close ✕</button>
       </div>
 
       <!-- Login View -->
@@ -344,16 +344,16 @@
         </p>
         <div style="display:flex; gap:10px; max-width:340px;">
           <input type="password" id="adminPinInput" placeholder="Enter Admin PIN" style="flex:1; padding:10px; border-radius:8px; border:1px solid var(--border); background:var(--bg-alt); color:var(--text);" />
-          <button class="btn btn-gold" onclick="loginAdmin()">Login</button>
+          <button type="button" class="btn btn-gold" onclick="loginAdmin()">Login</button>
         </div>
       </div>
 
       <!-- Dashboard View -->
       <div id="adminDashboard" style="display:none;">
         <div class="admin-tabs">
-          <button class="filter-btn active" onclick="switchAdminTab('apps', this)">📱 Apps & Tools</button>
-          <button class="filter-btn" onclick="switchAdminTab('services', this)">💼 Services</button>
-          <button class="filter-btn" onclick="switchAdminTab('settings', this)">👤 Profile & Contact</button>
+          <button type="button" class="filter-btn active" onclick="switchAdminTab('apps', this)">📱 Apps & Tools</button>
+          <button type="button" class="filter-btn" onclick="switchAdminTab('services', this)">💼 Services</button>
+          <button type="button" class="filter-btn" onclick="switchAdminTab('settings', this)">👤 Profile & Contact</button>
         </div>
 
         <!-- Tab: Apps -->
@@ -372,7 +372,7 @@
             </select>
             <input type="text" id="newAppIcon" placeholder="Emoji Icon (उदा. 📊)" value="🚀" />
           </div>
-          <button class="btn btn-gold" onclick="addApp()">+ Add Application</button>
+          <button type="button" class="btn btn-gold" onclick="addApp()">+ Add Application</button>
           <div id="adminAppsList" style="margin-top:14px;"></div>
         </div>
 
@@ -386,7 +386,7 @@
             </select>
             <input type="text" id="newSvcDesc" placeholder="Service details..." style="grid-column:span 2;" />
           </div>
-          <button class="btn btn-gold" onclick="addService()">+ Add Service</button>
+          <button type="button" class="btn btn-gold" onclick="addService()">+ Add Service</button>
           <div id="adminServicesList" style="margin-top:14px;"></div>
         </div>
 
@@ -397,13 +397,13 @@
           <div class="form-group"><label>WhatsApp Number (91XXXXXXXXXX)</label><input type="text" id="setWhatsapp" placeholder="उदा. 9198XXXXXXXX" /></div>
           <div class="form-group"><label>Email Address</label><input type="email" id="setEmail" placeholder="उदा. yourname@gmail.com" /></div>
           <div class="form-group"><label>New Admin PIN (बदलना चाहें तो)</label><input type="password" id="setPin" placeholder="नया 4 अंकों का PIN" /></div>
-          <button class="btn btn-gold" onclick="saveSettings()">Save Profile & Contact</button>
+          <button type="button" class="btn btn-gold" onclick="saveSettings()">Save Profile & Contact</button>
         </div>
 
         <!-- Save Live to GitHub Helper -->
         <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
           <small style="color:var(--muted);">💡 बदलाव तुरंत आपके ब्राउज़र में सेव होते हैं। सभी यूज़र्स के लिए लाइव करने हेतु <strong>Download Updated index.html</strong> दबाएँ और GitHub पर अपलोड करें।</small>
-          <button class="btn" onclick="downloadUpdatedSite()">⬇️ Download Updated index.html</button>
+          <button type="button" class="btn" onclick="downloadUpdatedSite()">⬇️ Download Updated index.html</button>
         </div>
       </div>
     </div>
@@ -439,74 +439,108 @@
   </script>
 
   <script>
-    let siteData = JSON.parse(localStorage.getItem("sbm_hub_data") || "null") || JSON.parse(JSON.stringify(window.DEFAULT_SITE_DATA));
-    let activeCat = "All";
+    var siteData;
+    try {
+      siteData = JSON.parse(localStorage.getItem("sbm_hub_data")) || JSON.parse(JSON.stringify(window.DEFAULT_SITE_DATA));
+    } catch (err) {
+      siteData = JSON.parse(JSON.stringify(window.DEFAULT_SITE_DATA));
+    }
+    var activeCat = "All";
+
+    function escAttr(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
 
     function persistLocal() {
-      localStorage.setItem("sbm_hub_data", JSON.stringify(siteData));
+      try {
+        localStorage.setItem("sbm_hub_data", JSON.stringify(siteData));
+      } catch (e) {}
       renderAll();
     }
 
-    function toggleTheme() { document.body.classList.toggle("light"); }
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+    }
 
     function setCat(cat, btn) {
       activeCat = cat;
-      document.querySelectorAll("#filterBar .filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      var btns = document.querySelectorAll("#filterBar .filter-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove("active");
+      }
+      if (btn) btn.classList.add("active");
       renderAll();
     }
 
     function renderAll() {
-      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      var searchEl = document.getElementById("searchInput");
+      var q = searchEl ? searchEl.value.toLowerCase().trim() : "";
 
       // Stats
-      document.getElementById("statLive").textContent = siteData.apps.filter(a => a.status === "Live").length;
-      document.getElementById("statUpcoming").textContent = siteData.apps.filter(a => a.status !== "Live").length;
+      document.getElementById("statLive").textContent = siteData.apps.filter(function(a) { return a.status === "Live"; }).length;
+      document.getElementById("statUpcoming").textContent = siteData.apps.filter(function(a) { return a.status !== "Live"; }).length;
       document.getElementById("statServices").textContent = siteData.services.length;
 
       // Apps
-      const appsFiltered = siteData.apps.filter(a =>
-        (activeCat === "All" || a.cat === activeCat) &&
-        (a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q))
-      );
-      document.getElementById("appsGrid").innerHTML = appsFiltered.length ? appsFiltered.map(a => `
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <div class="icon-box">${a.icon || "🚀"}</div>
-              <span class="badge ${a.status === 'Live' ? 'badge-live' : 'badge-soon'}">${a.status === 'Live' ? '● Live' : '⏳ Coming Soon'}</span>
-            </div>
-            <h3>${a.title}</h3>
-            <p>${a.desc}</p>
-          </div>
-          <div class="card-foot">
-            <span class="cat-tag">${a.cat}</span>
-            ${a.status === 'Live' && a.url ? `<a href="${a.url}" target="_blank" class="btn">Open App →</a>` : `<span class="btn btn-disabled">Coming Soon</span>`}
-          </div>
-        </article>
-      `).join("") : `<p style="color:var(--muted);">कोई एप्लिकेशन नहीं मिला।</p>`;
+      var appsFiltered = siteData.apps.filter(function(a) {
+        var matchCat = activeCat === "All" || a.cat === activeCat;
+        var matchQ = !q || a.title.toLowerCase().indexOf(q) !== -1 || a.desc.toLowerCase().indexOf(q) !== -1 || a.cat.toLowerCase().indexOf(q) !== -1;
+        return matchCat && matchQ;
+      });
+      var appsHtml = "";
+      if (appsFiltered.length) {
+        for (var i = 0; i < appsFiltered.length; i++) {
+          var a = appsFiltered[i];
+          var isLive = a.status === "Live" && a.url;
+          appsHtml += '<article class="card">' +
+            '<div>' +
+              '<div class="card-top">' +
+                '<div class="icon-box">' + escAttr(a.icon || "🚀") + '</div>' +
+                '<span class="badge ' + (a.status === 'Live' ? 'badge-live' : 'badge-soon') + '">' + (a.status === 'Live' ? '● Live' : '⏳ Coming Soon') + '</span>' +
+              '</div>' +
+              '<h3>' + escAttr(a.title) + '</h3>' +
+              '<p>' + escAttr(a.desc) + '</p>' +
+            '</div>' +
+            '<div class="card-foot">' +
+              '<span class="cat-tag">' + escAttr(a.cat) + '</span>' +
+              (isLive ? '<a href="' + escAttr(a.url) + '" target="_blank" rel="noopener" class="btn">Open App →</a>' : '<span class="btn btn-disabled">Coming Soon</span>') +
+            '</div>' +
+          '</article>';
+        }
+      } else {
+        appsHtml = '<p style="color:var(--muted);">कोई एप्लिकेशन नहीं मिला।</p>';
+      }
+      document.getElementById("appsGrid").innerHTML = appsHtml;
 
       // Services
-      const svcFiltered = siteData.services.filter(s =>
-        (activeCat === "All" || s.cat === activeCat) &&
-        (s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q))
-      );
-      document.getElementById("servicesGrid").innerHTML = svcFiltered.length ? svcFiltered.map(s => `
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <div class="icon-box">${s.icon || "💼"}</div>
-              <span class="badge badge-live">Service</span>
-            </div>
-            <h3>${s.title}</h3>
-            <p>${s.desc}</p>
-          </div>
-          <div class="card-foot">
-            <span class="cat-tag">${s.cat}</span>
-            <button class="btn btn-gold" onclick="prefillService('${s.title.replace(/'/g, "\'")}')">Request Service</button>
-          </div>
-        </article>
-      `).join("") : `<p style="color:var(--muted);">कोई सेवा नहीं मिली।</p>`;
+      var svcFiltered = siteData.services.filter(function(s) {
+        var matchCat = activeCat === "All" || s.cat === activeCat;
+        var matchQ = !q || s.title.toLowerCase().indexOf(q) !== -1 || s.desc.toLowerCase().indexOf(q) !== -1 || s.cat.toLowerCase().indexOf(q) !== -1;
+        return matchCat && matchQ;
+      });
+      var svcHtml = "";
+      if (svcFiltered.length) {
+        for (var j = 0; j < svcFiltered.length; j++) {
+          var s = svcFiltered[j];
+          svcHtml += '<article class="card">' +
+            '<div>' +
+              '<div class="card-top">' +
+                '<div class="icon-box">' + escAttr(s.icon || "💼") + '</div>' +
+                '<span class="badge badge-live">Service</span>' +
+              '</div>' +
+              '<h3>' + escAttr(s.title) + '</h3>' +
+              '<p>' + escAttr(s.desc) + '</p>' +
+            '</div>' +
+            '<div class="card-foot">' +
+              '<span class="cat-tag">' + escAttr(s.cat) + '</span>' +
+              '<button type="button" class="btn btn-gold" data-svc="' + escAttr(s.title) + '" onclick="prefillService(this.getAttribute('data-svc'))">Request Service</button>' +
+            '</div>' +
+          '</article>';
+        }
+      } else {
+        svcHtml = '<p style="color:var(--muted);">कोई सेवा नहीं मिली।</p>';
+      }
+      document.getElementById("servicesGrid").innerHTML = svcHtml;
 
       // Profile & Contact
       document.getElementById("displayAboutName").textContent = siteData.profile.name;
@@ -514,32 +548,36 @@
       document.getElementById("displayAboutRole").textContent = siteData.profile.role;
       document.getElementById("displayAboutBio").textContent = siteData.profile.bio;
 
-      const reqSel = document.getElementById("reqService");
-      reqSel.innerHTML = siteData.services.map(s => `<option value="${s.title}">${s.title}</option>`).join("") + `<option value="General Inquiry">General Inquiry</option>`;
+      var reqSel = document.getElementById("reqService");
+      var optHtml = "";
+      for (var k = 0; k < siteData.services.length; k++) {
+        optHtml += '<option value="' + escAttr(siteData.services[k].title) + '">' + escAttr(siteData.services[k].title) + '</option>';
+      }
+      optHtml += '<option value="General Inquiry">General Inquiry</option>';
+      reqSel.innerHTML = optHtml;
 
-      document.getElementById("contactLinksBox").innerHTML = `
-        <a class="contact-item" href="https://wa.me/${siteData.profile.whatsapp}" target="_blank">💬 WhatsApp Chat</a>
-        <a class="contact-item" href="mailto:${siteData.profile.email}">✉️ ${siteData.profile.email}</a>
-      `;
+      document.getElementById("contactLinksBox").innerHTML =
+        '<a class="contact-item" href="https://wa.me/' + escAttr(siteData.profile.whatsapp) + '" target="_blank" rel="noopener">💬 WhatsApp Chat</a>' +
+        '<a class="contact-item" href="mailto:' + escAttr(siteData.profile.email) + '">✉️ ' + escAttr(siteData.profile.email) + '</a>';
 
       // Admin Lists
-      const aList = document.getElementById("adminAppsList");
+      var aList = document.getElementById("adminAppsList");
       if (aList) {
-        aList.innerHTML = siteData.apps.map((a, i) => `
-          <div class="admin-item">
-            <div><strong>${a.title}</strong> <small style="color:var(--muted);">(${a.cat} • ${a.status})</small></div>
-            <button class="btn-danger" onclick="deleteApp(${i})">Delete</button>
-          </div>
-        `).join("");
+        var alHtml = "";
+        for (var m = 0; m < siteData.apps.length; m++) {
+          var appItem = siteData.apps[m];
+          alHtml += '<div class="admin-item"><div><strong>' + escAttr(appItem.title) + '</strong> <small style="color:var(--muted);">(' + escAttr(appItem.cat) + ' • ' + escAttr(appItem.status) + ')</small></div><button type="button" class="btn-danger" onclick="deleteApp(' + m + ')">Delete</button></div>';
+        }
+        aList.innerHTML = alHtml;
       }
-      const sList = document.getElementById("adminServicesList");
+      var sList = document.getElementById("adminServicesList");
       if (sList) {
-        sList.innerHTML = siteData.services.map((s, i) => `
-          <div class="admin-item">
-            <div><strong>${s.title}</strong> <small style="color:var(--muted);">(${s.cat})</small></div>
-            <button class="btn-danger" onclick="deleteService(${i})">Delete</button>
-          </div>
-        `).join("");
+        var slHtml = "";
+        for (var n = 0; n < siteData.services.length; n++) {
+          var svcItem = siteData.services[n];
+          slHtml += '<div class="admin-item"><div><strong>' + escAttr(svcItem.title) + '</strong> <small style="color:var(--muted);">(' + escAttr(svcItem.cat) + ')</small></div><button type="button" class="btn-danger" onclick="deleteService(' + n + ')">Delete</button></div>';
+        }
+        sList.innerHTML = slHtml;
       }
     }
 
@@ -550,34 +588,37 @@
 
     function sendRequest(e) {
       e.preventDefault();
-      const name = document.getElementById("reqName").value;
-      const svc = document.getElementById("reqService").value;
-      const msg = document.getElementById("reqMsg").value;
-      const txt = encodeURIComponent(`Namaste ${siteData.profile.name},
-Service Request: ${svc}
-Name: ${name}
-Details: ${msg}`);
-      window.open(`https://wa.me/${siteData.profile.whatsapp}?text=${txt}`, "_blank");
+      var name = document.getElementById("reqName").value;
+      var svc = document.getElementById("reqService").value;
+      var msg = document.getElementById("reqMsg").value;
+      var txt = encodeURIComponent("Namaste " + siteData.profile.name + ",
+Service Request: " + svc + "
+Name: " + name + "
+Details: " + msg);
+      window.open("https://wa.me/" + siteData.profile.whatsapp + "?text=" + txt, "_blank");
     }
 
     function sendEmailRequest() {
-      const name = document.getElementById("reqName").value || "Visitor";
-      const svc = document.getElementById("reqService").value;
-      const msg = document.getElementById("reqMsg").value || "";
-      const subj = encodeURIComponent(`Service Request: ${svc}`);
-      const body = encodeURIComponent(`Name: ${name}
-Service: ${svc}
+      var name = document.getElementById("reqName").value || "Visitor";
+      var svc = document.getElementById("reqService").value;
+      var msg = document.getElementById("reqMsg").value || "";
+      var subj = encodeURIComponent("Service Request: " + svc);
+      var body = encodeURIComponent("Name: " + name + "
+Service: " + svc + "
 Details:
-${msg}`);
-      window.location.href = `mailto:${siteData.profile.email}?subject=${subj}&body=${body}`;
+" + msg);
+      window.location.href = "mailto:" + siteData.profile.email + "?subject=" + subj + "&body=" + body;
     }
 
-    // Admin Functions
-    function openAdmin() { document.getElementById("adminModal").classList.add("open"); }
-    function closeAdmin() { document.getElementById("adminModal").classList.remove("open"); }
+    function openAdmin() {
+      document.getElementById("adminModal").classList.add("open");
+    }
+    function closeAdmin() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
 
     function loginAdmin() {
-      const pin = document.getElementById("adminPinInput").value.trim();
+      var pin = document.getElementById("adminPinInput").value.trim();
       if (pin === (siteData.pin || "1234")) {
         document.getElementById("adminLogin").style.display = "none";
         document.getElementById("adminDashboard").style.display = "block";
@@ -591,16 +632,22 @@ ${msg}`);
     }
 
     function switchAdminTab(tab, btn) {
-      ["apps", "services", "settings"].forEach(t => document.getElementById("tab-" + t).style.display = (t === tab ? "block" : "none"));
-      document.querySelectorAll(".admin-tabs .filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      var tabs = ["apps", "services", "settings"];
+      for (var i = 0; i < tabs.length; i++) {
+        document.getElementById("tab-" + tabs[i]).style.display = (tabs[i] === tab ? "block" : "none");
+      }
+      var btns = document.querySelectorAll(".admin-tabs .filter-btn");
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.remove("active");
+      }
+      if (btn) btn.classList.add("active");
     }
 
     function addApp() {
-      const title = document.getElementById("newAppTitle").value.trim();
+      var title = document.getElementById("newAppTitle").value.trim();
       if (!title) return alert("कृपया App का नाम लिखें");
       siteData.apps.unshift({
-        title,
+        title: title,
         cat: document.getElementById("newAppCat").value,
         desc: document.getElementById("newAppDesc").value.trim() || "Digital utility application.",
         url: document.getElementById("newAppUrl").value.trim(),
@@ -615,10 +662,10 @@ ${msg}`);
     function deleteApp(i) { siteData.apps.splice(i, 1); persistLocal(); }
 
     function addService() {
-      const title = document.getElementById("newSvcTitle").value.trim();
+      var title = document.getElementById("newSvcTitle").value.trim();
       if (!title) return alert("कृपया Service का नाम लिखें");
       siteData.services.unshift({
-        title,
+        title: title,
         cat: document.getElementById("newSvcCat").value,
         desc: document.getElementById("newSvcDesc").value.trim() || "Professional service assistance.",
         icon: "💼"
@@ -634,27 +681,29 @@ ${msg}`);
       siteData.profile.bio = document.getElementById("setAboutBio").value.trim() || siteData.profile.bio;
       siteData.profile.whatsapp = document.getElementById("setWhatsapp").value.trim() || siteData.profile.whatsapp;
       siteData.profile.email = document.getElementById("setEmail").value.trim() || siteData.profile.email;
-      const newPin = document.getElementById("setPin").value.trim();
+      var newPin = document.getElementById("setPin").value.trim();
       if (newPin) siteData.pin = newPin;
       persistLocal();
       alert("सेटिंग्स सेव हो गईं!");
     }
 
     function downloadUpdatedSite() {
-      const docClone = document.documentElement.cloneNode(true);
-      const dataScript = docClone.querySelector("#site-data-script");
+      var docClone = document.documentElement.cloneNode(true);
+      var dataScript = docClone.querySelector("#site-data-script");
       dataScript.textContent = "
     window.DEFAULT_SITE_DATA = " + JSON.stringify(siteData, null, 2) + ";
   ";
-      const modal = docClone.querySelector("#adminModal");
+      var modal = docClone.querySelector("#adminModal");
       if (modal) modal.classList.remove("open");
-      const htmlStr = "<!DOCTYPE html>
+      var htmlStr = "<!DOCTYPE html>
 " + docClone.outerHTML;
-      const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
-      const a = document.createElement("a");
+      var blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
+      var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "index.html";
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
     }
 
     renderAll();
